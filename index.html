@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechInsider Blog - Latest in Technology</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #34495e;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #e74c3c;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #e74c3c;
+        }
+
+        .nav-menu a.active {
+            color: #e74c3c;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Blog Grid */
+        .blog-section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 2px solid #e1e8ed;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-category {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            line-height: 1.3;
+        }
+
+        .card-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e74c3c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        /* Article View Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .modal-header {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-category {
+            background: #e74c3c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .modal-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e74c3c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .modal-content-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .modal-content-text h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+
+        .comments-header {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .comment {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-text {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                transition: left 0.3s ease;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 1rem;
+            }
+
+            .modal-header {
+                height: 200px;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .category-filters {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            .filter-btn {
+                white-space: nowrap;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #e74c3c;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">TechInsider</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#blog">Articles</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="mobile-toggle">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="fade-in">Welcome to TechInsider</h1>
+            <p class="fade-in">Exploring the latest trends, innovations, and insights in technology</p>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section" id="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="fade-in">Latest Articles</h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="ai">AI & ML</button>
+                    <button class="filter-btn" data-category="web">Web Dev</button>
+                    <button class="filter-btn" data-category="mobile">Mobile</button>
+                    <button class="filter-btn" data-category="cybersecurity">Cybersecurity</button>
+                </div>
+            </div>
+
+            <div class="blog-grid" id="blogGrid">
+                <!-- Blog articles will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Modal -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <div class="modal-author">
+                        <div class="modal-author-avatar" id="modalAuthorAvatar"></div>
+                        <span id="modalAuthor"></span>
+                    </div>
+                    <span id="modalDate"></span>
+                </div>
+                <div class="modal-content-text" id="modalContent"></div>
+                
+                <div class="comments-section">
+                    <h3 class="comments-header">Comments (3)</h3>
+                    <div class="comment">
+                        <div class="comment-author">Sarah Johnson</div>
+                        <div class="comment-text">Great article! This really helped me understand the concepts better. Looking forward to more content like this.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Mike Chen</div>
+                        <div class="comment-text">Very informative and well-written. Thanks for sharing your insights on this topic.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Alex Rivera</div>
+                        <div class="comment-text">I've been following your blog for months now, and the quality of content keeps getting better. Keep it up!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechInsider</h3>
+                    <p>Your go-to source for the latest technology trends, tutorials, and insights. Stay ahead in the digital world.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Artificial Intelligence</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Mobile Development</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                        <li><a href="#">Tech News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">RSS Feed</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechInsider Blog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample blog data
+        const blogPosts = [
+            {
+                id: 1,
+                title: "The Future of Artificial Intelligence in Web Development",
+                excerpt: "Explore how AI is revolutionizing the way we build and design websites, from automated code generation to intelligent user experience optimization.",
+                category: "ai",
+                author: "Emily Rodriguez",
+                date: "2024-03-15",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23667eea'/%3E%3Ctext x='200' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='.3em'%3EAI Technology%3C/text%3E%3C/svg%3E",
+                content: `
+                    <p>Artificial Intelligence is no longer just a concept from science fiction—it's actively reshaping the landscape of web development. As we move forward in 2024, AI tools and technologies are becoming integral parts of the development process.</p>
+                    
+                    <h3>Code Generation and Automation</h3>
+                    <p>Modern AI-powered tools like GitHub Copilot and Tabnine are helping developers write code faster and more efficiently. These tools can generate entire functions, suggest optimizations, and even help debug complex issues. The productivity gains are substantial, with many developers reporting 30-50% faster coding speeds.</p>
+                    
+                    <h3>Intelligent User Interfaces</h3>
+                    <p>AI is enabling the creation of more intuitive and responsive user interfaces. Machine learning algorithms can analyze user behavior patterns to dynamically adjust layouts, suggest content, and provide personalized experiences that adapt to individual users' preferences.</p>
+                    
+                    <h3>The Road Ahead</h3>
+                    <p>As AI technology continues to evolve, we can expect even more sophisticated integrations in web development. The future holds promise for fully automated testing, intelligent performance optimization, and AI-driven design systems that can create beautiful, functional websites with minimal human intervention.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Modern CSS Grid Techniques for Responsive Design",
+                excerpt: "Master advanced CSS Grid layouts that adapt seamlessly across all devices. Learn practical techniques used by top developers in 2024.",
+                category: "web",
+                author: "David Kim",
+                date: "2024-03-12",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%2334495e'/%3E%3Ctext x='200' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='.3em'%3ECSS Grid Layout%3C/text%3E%3C/svg%3E",
+                content: `
+                    <p>CSS Grid has revolutionized how we approach layout design on the web. With its powerful two-dimensional layout system, developers can create complex, responsive designs with less code and more flexibility than ever before.</p>
+                    
+                    <h3>Advanced Grid Techniques</h3>
+                    <p>Beyond basic grid layouts, modern CSS Grid offers sophisticated features like subgrid, container queries, and dynamic track sizing. These features enable developers to create layouts that truly adapt to content and screen size variations.</p>
+                    
+                    <h3>Real-World Applications</h3>
+                    <p>From magazine-style layouts to complex dashboard designs, CSS Grid provides the foundation for creating visually stunning and highly functional web interfaces. The key is understanding when to use Grid versus Flexbox, and how to combine them effectively.</p>
+                    
+                    <h3>Performance Considerations</h3>
+                    <p>While CSS Grid is powerful, it's important to consider performance implications. Proper use of grid areas, efficient track sizing, and strategic use of grid-template-areas can ensure your layouts are both beautiful and performant.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Mobile App Security: Best Practices for 2024",
+                excerpt: "Comprehensive guide to securing mobile applications against evolving threats. Protect your users and your business with these essential security measures.",
+                category: "cybersecurity",
+                author: "Sarah Johnson",
+                date: "2024-03-10",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23e74c3c'/%3E%3Ctext x='200' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='.3em'%3EMobile Security%3C/text%3E%3C/svg%3E",
+                content: `
+                    <p>Mobile application security has become more critical than ever as cyber threats continue to evolve. With billions of mobile devices worldwide, protecting user data and maintaining application integrity requires a comprehensive approach.</p>
+                    
+                    <h3>Authentication and Authorization</h3>
+                    <p>Implementing strong authentication mechanisms is the first line of defense. Multi-factor authentication, biometric verification, and secure token management are essential components of a robust security strategy. OAuth 2.0 and OpenID Connect provide standardized approaches to secure authentication.</p>
+                    
+                    <h3>Data Protection Strategies</h3>
+                    <p>Sensitive data must be encrypted both in transit and at rest. Advanced encryption standards (AES) and proper key management practices ensure that even if data is compromised, it remains unreadable to attackers. Regular security audits and penetration testing help identify vulnerabilities before they can be exploited.</p>
+                    
+                    <h3>Emerging Threats and Solutions</h3>
+                    <p>As mobile platforms evolve, so do the threats they face. From sophisticated malware to social engineering attacks, staying ahead requires continuous monitoring, regular updates, and user education. Implementing runtime application self-protection (RASP) and mobile application management (MAM) solutions can provide additional layers of security.</p>
+                `
+            },
+            {
+                id: 4,
+                title: "React Native vs Flutter: Which Should You Choose?",
+                excerpt: "Detailed comparison of the two leading cross-platform mobile development frameworks. Make an informed decision for your next project.",
+                category: "mobile",
+                author: "Michael Chen",
+                date: "2024-03-08",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%2327ae60'/%3E%3Ctext x='200' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='.3em'%3EMobile Development%3C/text%3E%3C/svg%3E",
+                content: `
+                    <p>The choice between React Native and Flutter has become one of the most debated topics in mobile development. Both frameworks offer compelling advantages for cross-platform development, but the best choice depends on your specific needs and constraints.</p>
+                    
+                    <h3>Performance Comparison</h3>
+                    <p>Flutter's compiled code and custom rendering engine often provide superior performance, especially for complex UI animations. React Native's bridge architecture can introduce performance bottlenecks, though recent improvements with the New Architecture have significantly closed this gap.</p>
+                    
+                    <h3>Developer Experience</h3>
+                    <p>React Native benefits from the vast JavaScript ecosystem and familiar concepts for web developers. Flutter's Dart language, while less common, offers excellent tooling and hot reload capabilities that enhance developer productivity. The learning curve varies depending on your team's existing expertise.</p>
+                    
+                    <h3>Community and Ecosystem</h3>
+                    <p>Both frameworks have strong community support and growing ecosystems. React Native's maturity gives it an advantage in third-party packages and community resources, while Flutter's rapid growth and Google's backing ensure continued innovation and support.</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Machine Learning in JavaScript: TensorFlow.js Guide",
+                excerpt: "Harness the power of machine learning directly in the browser with TensorFlow.js. Build intelligent web applications without server-side dependencies.",
+                category: "ai",
+                author: "Alex Rivera",
+                date: "2024-03-05",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23f39c12'/%3E%3Ctext x='200' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='.3em'%3ETensorFlow.js%3C/text%3E%3C/svg%3E",
+                content: `
+                    <p>TensorFlow.js has opened up exciting possibilities for running machine learning models directly in web browsers. This capability enables privacy-preserving AI applications and reduces server costs while providing real-time predictions.</p>
+                    
+                    <h3>Browser-Based ML Advantages</h3>
+                    <p>Running ML models in the browser offers several benefits: reduced latency, improved privacy, offline capabilities, and lower server costs. Users' data never leaves their device, making it ideal for sensitive applications like medical diagnosis or financial analysis.</p>
+                    
+                    <h3>Practical Implementation</h3>
+                    <p>Getting started with TensorFlow.js involves understanding model conversion, optimization techniques, and performance considerations. Pre-trained models can be easily imported, while custom models can be built using the familiar Keras API adapted for JavaScript.</p>
+                    
+                    <h3>Use Cases and Examples</h3>
+                    <p>From image classification and natural language processing to recommendation systems and predictive analytics, TensorFlow.js enables a wide range of AI-powered web applications. Real-world examples include pose detection, style transfer, and speech recognition applications.</p>
+                `
+            },
+            {
+                id: 6,
+                title: "Zero Trust Security Architecture for Modern Web Apps",
+                excerpt: "Implement Zero Trust principles to protect your web applications from sophisticated cyber threats. A comprehensive security framework for 2024.",
+                category: "cybersecurity",
+                author: "Lisa Wong",
+                date: "2024-03-03",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%239b59b6'/%3E%3Ctext x='200' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='.3em'%3EZero Trust Security%3C/text%3E%3C/svg%3E",
+                content: `
+                    <p>Zero Trust security represents a fundamental shift from traditional perimeter-based security models. In a Zero Trust architecture, no user or device is trusted by default, regardless of their location or network connection.</p>
+                    
+                    <h3>Core Principles</h3>
+                    <p>The Zero Trust model operates on three key principles: verify explicitly, use least privilege access, and assume breach. Every access request is authenticated, authorized, and encrypted before granting access to applications and data.</p>
+                    
+                    <h3>Implementation Strategies</h3>
+                    <p>Implementing Zero Trust requires a comprehensive approach including identity verification, device compliance checking, continuous monitoring, and micro-segmentation. Cloud-native tools and services can simplify deployment while maintaining security effectiveness.</p>
+                    
+                    <h3>Benefits and Challenges</h3>
+                    <p>Zero Trust architecture provides enhanced security posture, better visibility into network activities, and improved compliance capabilities. However, implementation can be complex and requires careful planning, employee training, and potential infrastructure changes.</p>
+                `
+            }
+        ];
+
+        // DOM elements
+        const blogGrid = document.getElementById('blogGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('articleModal');
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        // Initialize the blog
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBlogPosts(blogPosts);
+            initializeObserver();
+        });
+
+        // Mobile menu toggle
+        mobileToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            this.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        // Render blog posts
+        function renderBlogPosts(posts) {
+            blogGrid.innerHTML = '';
+            
+            posts.forEach(post => {
+                const blogCard = createBlogCard(post);
+                blogGrid.appendChild(blogCard);
+            });
+        }
+
+        // Create individual blog card
+        function createBlogCard(post) {
+            const card = document.createElement('article');
+            card.className = 'blog-card fade-in';
+            card.dataset.category = post.category;
+            
+            const authorInitials = post.author.split(' ').map(name => name[0]).join('');
+            const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            card.innerHTML = `
+                <img src="${post.image}" alt="${post.title}">
+                <div class="card-content">
+                    <span class="card-category">${getCategoryName(post.category)}</span>
+                    <h3 class="card-title">${post.title}</h3>
+                    <p class="card-excerpt">${post.excerpt}</p>
+                    <div class="card-meta">
+                        <div class="author">
+                            <div class="author-avatar">${authorInitials}</div>
+                            <span>${post.author}</span>
+                        </div>
+                        <span>${formattedDate}</span>
+                    </div>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => openArticleModal(post));
+            
+            return card;
+        }
+
+        // Get category display name
+        function getCategoryName(category) {
+            const categoryNames = {
+                'ai': 'AI & ML',
+                'web': 'Web Dev',
+                'mobile': 'Mobile',
+                'cybersecurity': 'Cybersecurity'
+            };
+            return categoryNames[category] || category;
+        }
+
+        // Filter functionality
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                
+                if (category === 'all') {
+                    renderBlogPosts(blogPosts);
+                } else {
+                    const filteredPosts = blogPosts.filter(post => post.category === category);
+                    renderBlogPosts(filteredPosts);
+                }
+                
+                // Re-initialize observer for new elements
+                initializeObserver();
+            });
+        });
+
+        // Open article modal
+        function openArticleModal(post) {
+            const authorInitials = post.author.split(' ').map(name => name[0]).join('');
+            const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            document.getElementById('modalImage').src = post.image;
+            document.getElementById('modalCategory').textContent = getCategoryName(post.category);
+            document.getElementById('modalTitle').textContent = post.title;
+            document.getElementById('modalAuthorAvatar').textContent = authorInitials;
+            document.getElementById('modalAuthor').textContent = post.author;
+            document.getElementById('modalDate').textContent = formattedDate;
+            document.getElementById('modalContent').innerHTML = post.content;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal functionality
+        document.querySelector('.modal-close').addEventListener('click', closeModal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'block') {
+                closeModal();
+            }
+        });
+
+        // Scroll animation observer
+        function initializeObserver() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.classList.remove('visible');
+                observer.observe(el);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Search functionality (basic implementation)
+        function searchPosts(query) {
+            const filteredPosts = blogPosts.filter(post => 
+                post.title.toLowerCase().includes(query.toLowerCase()) ||
+                post.excerpt.toLowerCase().includes(query.toLowerCase()) ||
+                post.content.toLowerCase().includes(query.toLowerCase())
+            );
+            renderBlogPosts(filteredPosts);
+            initializeObserver();
+        }
+    </script>
+</body>
+</html>
